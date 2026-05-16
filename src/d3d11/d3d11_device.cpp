@@ -1,12 +1,17 @@
+/* GCC 13+/libstdc++ no longer transitively pulls in <utility> through
+ * the other STL headers used in this translation unit.  The std::move,
+ * std::forward, and std::swap calls below would fail to compile against
+ * a strict modern libstdc++ without an explicit include here.  This
+ * applies to the dxvk 1.7.2 source tree built against post-bullseye
+ * toolchains. */
+#include <utility>
+
 #include <algorithm>
 #include <cstring>
-
 #include "../dxgi/dxgi_monitor.h"
 #include "../dxgi/dxgi_swapchain.h"
-
 #include "../dxvk/dxvk_adapter.h"
 #include "../dxvk/dxvk_instance.h"
-
 #include "d3d11_buffer.h"
 #include "d3d11_class_linkage.h"
 #include "d3d11_context_def.h"
@@ -21,7 +26,6 @@
 #include "d3d11_state_object.h"
 #include "d3d11_swapchain.h"
 #include "d3d11_texture.h"
-
 namespace dxvk {
   
   constexpr uint32_t D3D11DXGIDevice::DefaultFrameLatency;

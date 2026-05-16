@@ -1,12 +1,17 @@
+/* GCC 13+/libstdc++ no longer transitively pulls in <utility> through
+ * the other STL headers used in this translation unit.  The std::move,
+ * std::forward, and std::swap calls below would fail to compile against
+ * a strict modern libstdc++ without an explicit include here.  This
+ * applies to the dxvk 1.7.2 source tree built against post-bullseye
+ * toolchains. */
+#include <utility>
+
 #include "d3d9_swapchain.h"
 #include "d3d9_surface.h"
 #include "d3d9_monitor.h"
-
 #include "d3d9_hud.h"
-
 #include <d3d9_presenter_frag.h>
 #include <d3d9_presenter_vert.h>
-
 namespace dxvk {
 
 

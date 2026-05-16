@@ -1,3 +1,4 @@
+#include <cstdint>
 #include "util_string.h"
 
 namespace dxvk::str {

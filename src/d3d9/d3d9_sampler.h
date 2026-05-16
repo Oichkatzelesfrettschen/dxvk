@@ -1,12 +1,16 @@
 #pragma once
 
 #include "d3d9_include.h"
+#include <algorithm>
 
 #include "d3d9_util.h"
+#include <algorithm>
 
 #include "../dxvk/dxvk_hash.h"
+#include <algorithm>
 
 #include "../util/util_math.h"
+#include <algorithm>
 
 namespace dxvk {
 

@@ -1,12 +1,17 @@
-#include <cstring>
+/* GCC 13+/libstdc++ no longer transitively pulls in <utility> through
+ * the other STL headers used in this translation unit.  The std::move,
+ * std::forward, and std::swap calls below would fail to compile against
+ * a strict modern libstdc++ without an explicit include here.  This
+ * applies to the dxvk 1.7.2 source tree built against post-bullseye
+ * toolchains. */
+#include <utility>
 
+#include <cstring>
 #include "d3d11_context.h"
 #include "d3d11_device.h"
 #include "d3d11_query.h"
 #include "d3d11_texture.h"
-
 #include "../dxbc/dxbc_util.h"
-
 namespace dxvk {
   
   D3D11DeviceContext::D3D11DeviceContext(

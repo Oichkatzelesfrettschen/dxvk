@@ -1,9 +1,15 @@
-#include <cstring>
+/* GCC 13+/libstdc++ no longer transitively pulls in <utility> through
+ * the other STL headers used in this translation unit.  The std::move,
+ * std::forward, and std::swap calls below would fail to compile against
+ * a strict modern libstdc++ without an explicit include here.  This
+ * applies to the dxvk 1.7.2 source tree built against post-bullseye
+ * toolchains. */
+#include <utility>
 
+#include <cstring>
 #include "dxvk_device.h"
 #include "dxvk_context.h"
 #include "dxvk_main.h"
-
 namespace dxvk {
   
   DxvkContext::DxvkContext(const Rc<DxvkDevice>& device)

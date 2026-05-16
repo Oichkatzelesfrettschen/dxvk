@@ -1,5 +1,12 @@
-#include "d3d9_device.h"
+/* GCC 13+/libstdc++ no longer transitively pulls in <utility> through
+ * the other STL headers used in this translation unit.  The std::move,
+ * std::forward, and std::swap calls below would fail to compile against
+ * a strict modern libstdc++ without an explicit include here.  This
+ * applies to the dxvk 1.7.2 source tree built against post-bullseye
+ * toolchains. */
+#include <utility>
 
+#include "d3d9_device.h"
 #include "d3d9_interface.h"
 #include "d3d9_swapchain.h"
 #include "d3d9_caps.h"
@@ -14,15 +21,11 @@
 #include "d3d9_spec_constants.h"
 #include "d3d9_names.h"
 #include "d3d9_format_helpers.h"
-
 #include "../dxvk/dxvk_adapter.h"
 #include "../dxvk/dxvk_instance.h"
-
 #include "../util/util_bit.h"
 #include "../util/util_math.h"
-
 #include "d3d9_initializer.h"
-
 #include <algorithm>
 #include <cfloat>
 #ifdef MSC_VER

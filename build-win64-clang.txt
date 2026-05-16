@@ -1,0 +1,21 @@
+[binaries]
+c = 'clang-19'
+cpp = 'clang++-19'
+ar = 'llvm-ar-19'
+strip = 'llvm-strip-19'
+windres = 'x86_64-w64-mingw32-windres'
+
+[built-in options]
+c_args = ['--target=x86_64-w64-mingw32', '--sysroot=/usr/x86_64-w64-mingw32', '-isystem', '/usr/lib/gcc/x86_64-w64-mingw32/14-win32/include', '-isystem', '/usr/lib/gcc/x86_64-w64-mingw32/14-win32/include-fixed', '-isystem', '/usr/x86_64-w64-mingw32/include']
+cpp_args = ['--target=x86_64-w64-mingw32', '--sysroot=/usr/x86_64-w64-mingw32', '-isystem', '/usr/lib/gcc/x86_64-w64-mingw32/14-win32/include/c++', '-isystem', '/usr/lib/gcc/x86_64-w64-mingw32/14-win32/include/c++/x86_64-w64-mingw32', '-isystem', '/usr/lib/gcc/x86_64-w64-mingw32/14-win32/include/c++/backward', '-isystem', '/usr/lib/gcc/x86_64-w64-mingw32/14-win32/include', '-isystem', '/usr/lib/gcc/x86_64-w64-mingw32/14-win32/include-fixed', '-isystem', '/usr/x86_64-w64-mingw32/include', '-std=c++17']
+c_link_args = ['--target=x86_64-w64-mingw32', '-fuse-ld=lld-19', '-static', '-L/usr/lib/gcc/x86_64-w64-mingw32/14-win32']
+cpp_link_args = ['--target=x86_64-w64-mingw32', '-fuse-ld=lld-19', '-static', '-L/usr/lib/gcc/x86_64-w64-mingw32/14-win32']
+
+[properties]
+needs_exe_wrapper = true
+
+[host_machine]
+system = 'windows'
+cpu_family = 'x86_64'
+cpu = 'x86_64'
+endian = 'little'
